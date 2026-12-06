@@ -1,11 +1,1 @@
-from aoc import coordset
-
-n, m, p = 0, 0, coordset(3)
-q = sorted(p, key=lambda x: (x.imag, x.real))
-
-for u, i in enumerate(q):
-    for v, j in enumerate(q[:u]):
-        m += j + (i - j) * 1j in p and i + (i - j) * 1j in p
-        if i.imag == j.imag:
-            n += sum(all([i.real == k.real, (i.real - j.real) == (i.imag - k.imag), j.real + k.imag * 1j in p]) for k in q[:v])
-print(n, m//2)
+print(*(lambda y: [sum(y)//2, len(y)//4])((lambda p: [i.imag == j.imag for i in p for j in p if i != j and j + (i - j) * 1j in p and i + (i - j) * 1j in p])({i+j*1j for j,u in enumerate(open("input3.txt")) for i,v in enumerate(u) if v == "#"})))
